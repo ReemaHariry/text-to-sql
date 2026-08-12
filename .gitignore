@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual Environment
+.venv/
+venv/
+ENV/
+env/
+
+# Environment variables and secrets
+.env
+.env.local
+*.key
+*.pem
+secrets.json
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/*.csv
+
+# Database (optional - keep if needed for demo)
+# Chinook_Sqlite.sqlite
+
+# Reports and documentation (keep these)
+# *.pdf
+
+# Build and distribution
+dist/
+build/
+*.egg-info/

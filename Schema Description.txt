@@ -1,0 +1,51 @@
+Album(AlbumId:INT PK, Title:TEXT, ArtistId:INT FK->Artist)
+Album:
+  - stores music albums
+  - ArtistId links to the artist who created the album
+
+Artist(ArtistId:INT PK, Name:TEXT)
+Artist:
+  - stores artist names
+
+Customer(CustomerId:INT PK, FirstName:TEXT, LastName:TEXT, Company:TEXT, Address:TEXT, City:TEXT, State:TEXT, Country:TEXT, PostalCode:TEXT, Phone:TEXT, Fax:TEXT, Email:TEXT, SupportRepId:INT FK->Employee)
+Customer:
+  - stores customer information
+  - SupportRepId links to the employee representing the customer
+
+Employee(EmployeeId:INT PK, LastName:TEXT, FirstName:TEXT, Title:TEXT, ReportsTo:INT FK->Employee, BirthDate:DT, HireDate:DT, Address:TEXT, City:TEXT, State:TEXT, Country:TEXT, PostalCode:TEXT, Phone:TEXT, Fax:TEXT, Email:TEXT)
+Employee:
+  - stores employee/staff information
+  - ReportsTo links to the manager's employee record
+
+Genre(GenreId:INT PK, Name:TEXT)
+Genre:
+  - stores music genres (e.g., Rock, Jazz)
+
+Invoice(InvoiceId:INT PK, CustomerId:INT FK->Customer, InvoiceDate:DT, BillingAddress:TEXT, BillingCity:TEXT, BillingState:TEXT, BillingCountry:TEXT, BillingPostalCode:TEXT, Total:NUM)
+Invoice:
+  - stores invoice headers for purchases
+  - CustomerId links to the buyer
+
+InvoiceLine(InvoiceLineId:INT PK, InvoiceId:INT FK->Invoice, TrackId:INT FK->Track, UnitPrice:NUM, Quantity:INT)
+InvoiceLine:
+  - stores individual line items for each invoice
+  - TrackId links to the purchased track
+
+MediaType(MediaTypeId:INT PK, Name:TEXT)
+MediaType:
+  - stores media formats (e.g., MPEG audio file)
+
+Playlist(PlaylistId:INT PK, Name:TEXT)
+Playlist:
+  - stores playlist names
+
+PlaylistTrack(PlaylistId:INT PK FK->Playlist, TrackId:INT PK FK->Track)
+PlaylistTrack:
+  - junction table linking playlists to tracks
+
+Track(TrackId:INT PK, Name:TEXT, AlbumId:INT FK->Album, MediaTypeId:INT FK->MediaType, GenreId:INT FK->Genre, Composer:TEXT, Milliseconds:INT, Bytes:INT, UnitPrice:NUM)
+Track:
+  - stores songs/tracks
+  - Milliseconds = track duration
+  - UnitPrice = track price
+  - GenreId links to music genre
